@@ -47,7 +47,6 @@
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button>
   </div>
-  <a class="btn btn-red bar-cta" data-book data-i="book"></a>
   <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Navegação"><span></span><span></span></button>
 </header>
 
@@ -58,10 +57,6 @@
     <p class="kicker" data-i="hero_kicker"></p>
     <h1 data-i="hero_title"></h1>
     <p class="lead" data-i="hero_sub"></p>
-    <div class="actions">
-      <a class="btn btn-red" data-book data-i="book"></a>
-      <a class="btn btn-line" href="#menu" data-i="see_menu"></a>
-    </div>
     <p class="status" id="status"><i></i><span></span></p>
     <ul class="proof">
       <li><b>4,7 ★</b><span>Google</span></li>
@@ -132,7 +127,6 @@
       </picture>
       <span data-i="menu_zoom"></span>
     </button>
-    <div class="actions menu-actions"><a class="btn btn-red" data-book data-i="book"></a></div>
   </div>
 </section>
 
@@ -165,11 +159,6 @@
       <p class="kicker" data-i="book_kicker"></p>
       <h2 data-i="book_title"></h2>
       <p class="lead" data-i="book_p"></p>
-      <div class="actions">
-        <a class="btn btn-red" data-book data-i="book_fork"></a>
-        <a class="btn btn-line" href="tel:+351210939360" data-i="call_num"></a>
-      </div>
-      <p class="small" data-i="book_note"></p>
     </div>
   </div>
 </section>
@@ -182,17 +171,10 @@
       <p data-i="visit_p"></p>
       <address>Calçada da Graça 20 A e B<br>1100-266 Lisboa</address>
       <table class="hours"><caption data-i="hours"></caption><tbody id="hours"></tbody></table>
-      <div class="actions">
-        <a class="btn btn-red" data-directions data-i="directions" target="_blank" rel="noopener"></a>
-        <a class="btn btn-line" href="tel:+351210939360" data-i="call"></a>
-      </div>
     </div>
     <div class="map reveal" id="map">
       <img src="img/fachada.webp" alt="" data-alt="alt_front" loading="lazy">
-      <div class="map-consent">
-        <button type="button" class="btn btn-paper" id="load-map" data-i="load_map"></button>
-        <small data-i="map_note"></small>
-      </div>
+      <button type="button" class="map-consent" id="load-map"><b data-i="load_map"></b><small data-i="map_note"></small></button>
     </div>
   </div>
 </section>

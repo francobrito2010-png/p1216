@@ -1,7 +1,7 @@
 const TEXTOS = {
  "pt": {
   "hero_kicker": "Graça, Lisboa",
-  "hero_title": "A sardinha aqui dá em nigiri",
+  "hero_title": "A sardinha aqui dá em niguiri",
   "hero_sub": "Cozinha portuguesa com inspiração japonesa. Aproveitamos o peixe inteiro, fazemos as nossas curas e acendemos a brasa.",
   "story_kicker": "A nossa história",
   "story_title": "37 m² para dois e o mar",
@@ -10,13 +10,13 @@ const TEXTOS = {
   "chef_name_role": "Filipe Rodrigues, chef e fundador",
   "chef_line": "É de Portimão, no Algarve. Em 2002, aprendeu técnicas japonesas no Midori, na Penha Longa.",
   "partner_name_role": "Hugo Gouveia, sócio",
-  "partner_line": "Três projetos como braço direito do Filipe. À quarta, sócio na Taberna.",
+  "partner_line": "Três projetos como braço direito do Filipe. Ao quarto, sócio na Taberna.",
   "fact1_label": "Ano de abertura",
   "fact2_label": "Tamanho da casa",
   "fact3_label": "Momentos do menu",
-  "fact4_label": "Recomendado Guia Repsol",
+  "fact4_label": "Recomendado pelo Guia Repsol",
   "sig_kicker": "O prato da casa",
-  "sig_title": "Nigiri de sardinha assada",
+  "sig_title": "Niguiri de sardinha assada",
   "sig_p": "A sardinha vai à brasa, como manda a tradição portuguesa. Depois, em vez de ir para cima do pão, vai para cima do arroz. Que nos perdoe a broa.",
   "sig_step1": "Primeiro, a sardinha.",
   "sig_step2": "Depois, o lume da brasa.",
@@ -38,7 +38,7 @@ const TEXTOS = {
   "visit_p": "Perto do miradouro, procure a porta vermelha na Calçada da Graça 20 A e B, Lisboa.",
   "footer_line": "Desde 2018, o peixe sobe à Graça.",
   "seo_title": "A Taberna do Mar | Graça, Lisboa",
-  "seo_desc": "Cozinha portuguesa com inspiração japonesa na Graça, Lisboa. Nigiri de sardinha assada e menu de degustação de 10 momentos por 35 € por pessoa."
+  "seo_desc": "Cozinha portuguesa com inspiração japonesa na Graça, Lisboa. Niguiri de sardinha assada e menu de degustação de 10 momentos por 35 € por pessoa."
  },
  "en": {
   "hero_kicker": "Graça, Lisbon",

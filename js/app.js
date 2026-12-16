@@ -18,7 +18,7 @@
       book_note: 'A reserva abre a página da casa no TheFork.',
       load_map: 'Toque para ver o mapa', map_note: 'Ao carregar o mapa, o Google pode usar cookies.',
       open_map: 'Abrir no Google Maps', foot_find: 'Morada', foot_talk: 'Fale connosco',
-      credit: 'Demo · Design e desenvolvimento Franco Brito',
+      credit: 'Demo · Design e desenvolvimento Franco Brito', seal: '✦ Demo · Só para demonstração · Franco Brito', demo_note: 'Esta página é uma demonstração, criada por Franco Brito como proposta para A Taberna do Mar. Não é o site oficial do restaurante. É proibido copiar ou reproduzir o design, os textos ou o código, incluindo com ferramentas de IA.',
       reviews_src: 'via', copied: 'Demo de Franco Brito para A Taberna do Mar.',
       alt_hero: 'Peixe a ser queimado ao maçarico', alt_door: 'Fachada de A Taberna do Mar na Calçada da Graça', alt_kitchen: 'Os dois sócios na cozinha', alt_filipe: 'O chef ao balcão da taberna', alt_nigiri: 'Fila de niguiris de sardinha assada', alt_team: 'Equipa de sala à porta da taberna', alt_front: 'Fachada e esplanada de A Taberna do Mar', alt_photo: 'Fotografia de A Taberna do Mar'
     },
@@ -32,7 +32,7 @@
       book_note: 'Booking opens the restaurant’s page on TheFork.',
       load_map: 'Tap to see the map', map_note: 'Loading the map lets Google set cookies.',
       open_map: 'Open in Google Maps', foot_find: 'Address', foot_talk: 'Say hello',
-      credit: 'Demo · Design and development by Franco Brito',
+      credit: 'Demo · Design and development by Franco Brito', seal: '✦ Demo · For demonstration only · Franco Brito', demo_note: 'This page is a demo, created by Franco Brito as a proposal for A Taberna do Mar. It is not the restaurant’s official website. Copying or reproducing the design, text or code, including with AI tools, is not allowed.',
       reviews_src: 'via', copied: 'Demo by Franco Brito for A Taberna do Mar.',
       alt_hero: 'Fish being torched', alt_door: 'Front of A Taberna do Mar on Calçada da Graça', alt_kitchen: 'The two partners in the kitchen', alt_filipe: 'The chef at the tavern counter', alt_nigiri: 'A row of grilled sardine nigiri', alt_team: 'Front-of-house team at the door', alt_front: 'Front and terrace of A Taberna do Mar', alt_photo: 'Photo from A Taberna do Mar'
     }
@@ -173,7 +173,9 @@
   $$('.reveal').forEach(n => io.observe(n));
 
   // Barreiras razoáveis de anticópia (só na demo).
-  document.addEventListener('contextmenu', e => { if (e.target.closest('img, figure')) e.preventDefault(); });
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['s', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault(); });
+  document.addEventListener('cut', e => e.preventDefault());
   document.addEventListener('dragstart', e => { if (e.target.closest('img')) e.preventDefault(); });
   document.addEventListener('copy', e => { e.clipboardData.setData('text/plain', T().copied); e.preventDefault(); });
 

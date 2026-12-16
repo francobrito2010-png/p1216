@@ -378,3 +378,9 @@ html.locked{overflow:hidden}
   .ig-avatar img{width:48px}
   .ig-grid span{font-size:.85rem}
 }
+
+/* demo: aviso e anticópia */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,video{-webkit-user-drag:none}
+.demo-note{margin:28px auto 0;padding:14px 16px;border:1px solid rgba(244,237,221,.25);border-radius:2px;font-size:.78rem;line-height:1.6;text-align:center;opacity:.85}
+@media print{body{display:none!important}}

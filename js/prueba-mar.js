@@ -71,5 +71,5 @@
   draw();
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   const go = () => sec.scrollIntoView();
-  addEventListener('load', () => setTimeout(go, 300));
+  setTimeout(() => { const r = document.documentElement.style; r.scrollBehavior = 'auto'; go(); setTimeout(() => { go(); r.scrollBehavior = ''; }, 900); }, 500);
 })();

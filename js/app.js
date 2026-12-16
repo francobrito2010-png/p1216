@@ -1,7 +1,7 @@
 /* A Taberna do Mar · demo de Franco Brito */
 (() => {
   'use strict';
-  const BOOK = 'https://widget.thefork.com/pt-PT/e575358c-c146-4eec-8c10-33f77fd06b66/homepage/28b0850c-1297-4343-8354-6991f4397ba0';
+  const BOOK = 'https://www.thefork.pt/restaurante/a-taberna-do-mar-r862815';
   const DIR = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('A Taberna do Mar, Calçada da Graça 20B, 1100-266 Lisboa');
   const MAP = 'https://www.google.com/maps?q=' + encodeURIComponent('A Taberna do Mar, Calçada da Graça 20B, Lisboa') + '&z=16&output=embed';
   // 0 = domingo. Terça a sábado, 19h–23h (a confirmar com a casa).
@@ -15,7 +15,7 @@
       hours: 'Horário', hours_short: 'Terça a sábado, 19h00–23h00. Domingo e segunda, fechado.', closed: 'Fechado',
       days: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'],
       open_now: 'Aberto agora, até às 23h00', opens_today: 'Hoje abrimos às 19h00', closed_now: 'Fechado agora. Terça a sábado, das 19h às 23h',
-      book_note: 'A reserva abre o calendário oficial da casa no TheFork.',
+      book_note: 'A reserva abre a página da casa no TheFork.',
       load_map: 'Ver no mapa', map_note: 'Ao carregar o mapa, o Google pode usar cookies.',
       open_map: 'Abrir no Google Maps', foot_find: 'Morada', foot_talk: 'Fale connosco',
       credit: 'Demo · Design e desenvolvimento Franco Brito',
@@ -29,7 +29,7 @@
       hours: 'Opening hours', hours_short: 'Tuesday to Saturday, 7–11 pm. Closed Sunday and Monday.', closed: 'Closed',
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       open_now: 'Open now, until 11 pm', opens_today: 'We open today at 7 pm', closed_now: 'Closed now. Tuesday to Saturday, 7–11 pm',
-      book_note: 'Booking opens the house’s official calendar on TheFork.',
+      book_note: 'Booking opens the restaurant’s page on TheFork.',
       load_map: 'Show map', map_note: 'Loading the map lets Google set cookies.',
       open_map: 'Open in Google Maps', foot_find: 'Address', foot_talk: 'Say hello',
       credit: 'Demo · Design and development by Franco Brito',

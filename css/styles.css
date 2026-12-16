@@ -235,3 +235,74 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem);margin:.15em 0 .5em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ── v1.1 · acabamento sóbrio ── */
+:root{--paper:#f8f5ee;--paper-2:#f0eadd;--red:#9b3022;--red-d:#7d2419;--serif:'Cormorant Garamond',Georgia,serif;--line:rgba(20,33,61,.16)}
+.waves{background-image:none}
+.hero.waves{background-image:var(--wave-l)}
+h1,h2,h3{font-weight:500;letter-spacing:-.005em}
+h2{font-size:clamp(2.3rem,4.6vw,3.7rem)}
+.kicker{font-weight:500;letter-spacing:.3em;font-size:.7rem}
+.kicker::before{width:30px;height:1px;border-radius:0;background:currentColor}
+.head .kicker::after{content:"";width:30px;height:1px;background:currentColor}
+.btn{border-radius:2px;border-width:1px;font-weight:500;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;padding:.7em 1.9em}
+.btn:hover{transform:none}
+.btn-red{background:var(--ink)}
+.btn-red:hover{background:var(--red)}
+.lang{border-width:1px;border-color:var(--line);border-radius:2px}
+.lang button{border-radius:1px;font-weight:500;letter-spacing:.1em}
+.nav a{font-weight:400;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+.bar{background:rgba(248,245,238,.94);border-bottom-color:var(--line)}
+.hero h1{font-size:clamp(3rem,6.6vw,6rem);line-height:1}
+.status.open i{animation:none}
+.proof b{font-weight:500}
+.sun{background:none;border:1px solid var(--red);opacity:.55}
+.stamp{display:none}
+.arch{border:0;border-radius:999px 999px 2px 2px;box-shadow:0 40px 70px -45px rgba(20,33,61,.6)}
+.hero-art::after{content:"";position:absolute;inset:-14px;border:1px solid var(--line);border-radius:999px 999px 2px 2px;pointer-events:none}
+.kanji{opacity:.5}
+.story-photos .p1{border-radius:2px}
+.story-photos .p2{border-width:6px;border-radius:999px 999px 2px 2px}
+.people div{border-top:1px solid var(--red)}
+.facts b{color:var(--ink);font-weight:500}
+.facts span{font-size:.7rem;letter-spacing:.18em}
+.sig-photo{border:1px solid rgba(248,245,238,.35);padding:12px}
+.sig-photo img{border-radius:50%}
+.steps img{border-radius:999px 999px 2px 2px}
+.steps span::before,.waves-dark .kicker,.quote footer b{color:#d9a79c}
+.steps span::before{font-weight:500}
+.carta-sheet{display:block;width:min(960px,100%);margin:0 auto;padding:0;border:0;background:#fbf8f0;cursor:zoom-in;position:relative;border-radius:2px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 12px 24px -12px rgba(20,33,61,.16),0 50px 90px -50px rgba(20,33,61,.45);transition:transform .5s,box-shadow .5s}
+.carta-sheet::before,.carta-sheet::after{content:"";position:absolute;inset:0;z-index:-1;background:#f3eee1;border-radius:2px;box-shadow:0 10px 25px -18px rgba(20,33,61,.35);transform:rotate(.9deg);transition:transform .5s}
+.carta-sheet::after{transform:rotate(-.7deg);background:#efe9da}
+.menu .wrap{isolation:isolate}
+.carta-sheet:hover{transform:translateY(-3px)}
+.carta-sheet img{width:100%;height:auto;display:block}
+.carta-sheet span{display:block;position:absolute;left:0;right:0;bottom:-38px;font:500 .66rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#6a6f80}
+.menu-actions{justify-content:center;margin-top:72px}
+.light.is-menu[open]{display:block;overflow:auto;padding:70px 10px 30px}
+.light.is-menu img{max-width:min(1100px,100%);max-height:none;margin:0 auto;border-radius:2px}
+.light.is-menu .l-prev,.light.is-menu .l-next{display:none}
+.light.is-menu .l-close{position:fixed}
+.grid button,.map,.light img{border-radius:2px}
+.grid{gap:8px}
+.quote{border-radius:2px;background:transparent}
+.quote blockquote{font-style:italic;font-weight:500;font-size:1.4rem}
+.quote footer{font-size:.68rem;letter-spacing:.18em}
+.quote footer b{font-weight:500}
+.book-photo{border:1px solid var(--line);padding:12px}
+.book-photo img{border-radius:999px 999px 1px 1px}
+.visit address{font-weight:500;font-size:1.5rem}
+.hours tr.today{background:var(--paper-2);color:var(--ink);box-shadow:inset 2px 0 0 var(--red)}
+.map-consent{border-radius:2px}
+.dock{background:rgba(20,33,61,.97)}
+.dock a{border-radius:2px;font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.dock .dock-main{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.seal{border-radius:2px}
+@media (max-width:860px){
+  .bar-menu{border-radius:2px;background:var(--ink);font-weight:500;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.7rem,12.5vw,4rem)}
+  .nav a{font-size:.85rem}
+  .btn{letter-spacing:.16em;padding:.7em 1.3em}
+  .hero-art::after{inset:-10px}
+  .menu-actions{margin-top:66px}
+}

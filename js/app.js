@@ -11,7 +11,7 @@
     pt: {
       skip: 'Saltar para o conteúdo', nav_story: 'História', nav_menu: 'Carta', nav_gallery: 'Galeria', nav_reviews: 'Opiniões', nav_visit: 'Visitar',
       book: 'Reservar mesa', book_fork: 'Reservar no TheFork', see_menu: 'Ver a carta', call: 'Ligar', call_num: 'Ligar 21 093 9360',
-      directions: 'Como chegar', directions_short: 'Chegar', per_person: 'por pessoa', swipe: 'deslize para ver mais →',
+      directions: 'Como chegar', directions_short: 'Chegar', menu_zoom: 'Toque para ampliar', alt_menu: 'Carta de A Taberna do Mar: petiscos, cru e curado, feito ao lume, doces e menu de degustação a 35 €', swipe: 'deslize para ver mais →',
       hours: 'Horário', hours_short: 'Terça a sábado, 19h00–23h00. Domingo e segunda, fechado.', closed: 'Fechado',
       days: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'],
       open_now: 'Aberto agora, até às 23h00', opens_today: 'Hoje abrimos às 19h00', closed_now: 'Fechado agora. Terça a sábado, das 19h às 23h',
@@ -25,7 +25,7 @@
     en: {
       skip: 'Skip to content', nav_story: 'Story', nav_menu: 'Menu', nav_gallery: 'Gallery', nav_reviews: 'Reviews', nav_visit: 'Visit',
       book: 'Book a table', book_fork: 'Book on TheFork', see_menu: 'See the menu', call: 'Call', call_num: 'Call +351 21 093 9360',
-      directions: 'Get directions', directions_short: 'Directions', per_person: 'per person', swipe: 'swipe for more →',
+      directions: 'Get directions', directions_short: 'Directions', menu_zoom: 'Tap to enlarge', alt_menu: 'A Taberna do Mar menu: small plates, raw and cured, from the fire, desserts and a €35 tasting menu', swipe: 'swipe for more →',
       hours: 'Opening hours', hours_short: 'Tuesday to Saturday, 7–11 pm. Closed Sunday and Monday.', closed: 'Closed',
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       open_now: 'Open now, until 11 pm', opens_today: 'We open today at 7 pm', closed_now: 'Closed now. Tuesday to Saturday, 7–11 pm',
@@ -38,42 +38,7 @@
     }
   };
 
-  // Preços: atabernadomar.pt/menu (16/12/2026). Cru & Curado: carta no destaque "MENU" do Instagram da casa (2026), sem preços.
-  const MENU = [
-    { pt: 'Petiscos', en: 'Small plates', img: 'muxama', items: [
-      ['Ostra, ananás, miso, coentros (2 uni.)', 'Oyster, pineapple, miso, coriander (2 pcs)', '7€'],
-      ['Tremoço, beterraba, hortelã', 'Lupini beans, beetroot, mint', '8€'],
-      ['“Gyoza”, bacalhau, barriga de porco, couve (2 uni.)', 'Cod and pork belly “gyoza”, cabbage (2 pcs)', '8€'],
-      ['Torricado', 'Torricado, Portuguese charred toast', '8€'],
-      ['Tomate, atum picante dos Açores, algas', 'Tomato, spicy Azorean tuna, seaweed', '10€'],
-      ['“Dumpling” de língua de vaca, alga e cogumelos (2 uni.)', 'Ox tongue “dumpling”, seaweed, mushrooms (2 pcs)', '8€'],
-      ['“A nossa muxama”, atum seco curado em azeite', '“Our muxama”, home-dried tuna cured in olive oil', '10€']] },
-    { pt: 'Cru & Curado', en: 'Raw & Cured', img: 'niguiris', unpriced: true, items: [
-      ['Niguiri de sardinha assada (2 uni.)', 'Grilled sardine nigiri (2 pcs)', '', true],
-      ['Sashimi de peixe do dia fumado (6 uni.)', 'Fish of the day smoked sashimi (6 pcs)', ''],
-      ['Ceviche de peixe do dia, citrinos, mizuna', 'Fish of the day ceviche, citrus, mizuna', ''],
-      ['Gunkan de peixe do dia, berbigão à Bulhão (2 uni.)', 'Fish of the day gunkan, cockles Bulhão style (2 pcs)', ''],
-      ['Gunkan cabeça de carabineiro, pickle de abóbora (2 uni.)', 'Scarlet prawn head gunkan, pickled squash (2 pcs)', ''],
-      ['Bonito, laranja, batata frita', 'Bonito tartare, orange, chips', ''],
-      ['Seleção de peixes curados, salada de algas', 'Selection of dry-aged fish, seaweed salad', '']] },
-    { pt: 'Feito ao lume', en: 'From the fire', img: 'macarico', items: [
-      ['“A nossa cabidela”, caras de bacalhau / língua de vaca', '“Our cabidela”, cod cheeks / ox tongue', '14€'],
-      ['Sopa de peixe, croutons, coentros', 'Fish soup, croutons, coriander', '8€'],
-      ['Xerém cremoso, choco, berbigão e algas', 'Creamy Algarve cornmeal, cuttlefish, cockles, seaweed', '14€'],
-      ['Prego de atum, manteiga de soja tostada', 'Tuna “prego” sandwich, toasted soy butter', '15€'],
-      ['Arroz no forno de robalo maturado', 'Oven rice with aged sea bass', '16€']] },
-    { pt: 'Doces', en: 'Desserts', img: 'mesa', items: [
-      ['Leite creme de funcho do mar', 'Sea fennel crème brûlée', '6€'],
-      ['“The pijaminha”', '“The pijaminha”', '12€'],
-      ['Brownie de alfarroba e miso, sorvete de tangerina, amêndoa', 'Carob and miso brownie, tangerine sorbet, almond', '7€'],
-      ['Pudim de pão, amoras, gelado de nata, gema curada', 'Bread pudding, blackberries, cream ice cream, cured yolk', '6€'],
-      ['Abade de Santo António', 'Abade de Santo António', '6€']] }
-  ];
-  const NOTES = {
-    pt: { priced: 'Preços da carta oficial da casa em dezembro de 2026. O peixe muda consoante o que o mar nos dá. Informe-nos de qualquer alergia.', unpriced: 'Pratos da carta da casa em 2026. Preço à mesa: o peixe muda consoante o que o mar nos dá.', sig: 'da casa' },
-    en: { priced: 'Prices from the official menu, December 2026. The fish changes with what the sea gives us. Please tell us about any allergies.', unpriced: 'Dishes from the house menu, 2026. Ask for today’s price: the fish changes with what the sea gives us.', sig: 'signature' }
-  };
-
+  // A carta é uma imagem: editar herramientas/menu-datos.js e correr node herramientas/carta.mjs
   const PHOTOS = [['sala', 'tall'], ['gunkan', ''], ['bulhao', ''], ['barra', 'tall'], ['torricado', ''], ['ostras', ''], ['fachada', 'wide'], ['prato', ''], ['peixe', ''], ['vinhos', 'tall'], ['salada', ''], ['chupitos', ''], ['porta', 'tall'], ['doce', ''], ['cabeca', '']];
 
   // Citações literais, no idioma em que foram publicadas.
@@ -91,28 +56,12 @@
   const store = { get() { try { return localStorage.getItem('atdm-lang'); } catch { return null; } }, set(v) { try { localStorage.setItem('atdm-lang', v); } catch {} } };
   let lang = new URLSearchParams(location.search).get('lang') || store.get() || (/^pt/i.test(navigator.language) ? 'pt' : 'en');
   if (!UI[lang]) lang = 'pt';
-  let tab = 0;
   const T = () => ({ ...TEXTOS[lang], ...UI[lang] });
 
   function renderMenu() {
-    const cat = MENU[tab], n = NOTES[lang];
-    $('#tabs').replaceChildren(...MENU.map((c, i) => {
-      const b = el('button', { type: 'button', textContent: c[lang], role: 'tab' });
-      b.setAttribute('aria-selected', i === tab);
-      b.onclick = () => { tab = i; renderMenu(); };
-      return b;
-    }));
-    $('#carta-title').textContent = cat[lang];
-    $('#carta-img').src = `img/${cat.img}.webp`;
-    $('#dishes').replaceChildren(...cat.items.map(([pt, en, price, sig]) => {
-      const name = el('b', { textContent: lang === 'pt' ? pt : en });
-      if (sig) name.append(el('i', { className: 'tag', textContent: n.sig }));
-      const li = el('li', {}, name);
-      if (price) li.append(el('span', { textContent: price }));
-      li.append(el('small', { textContent: lang === 'pt' ? en : pt, lang: lang === 'pt' ? 'en' : 'pt' }));
-      return li;
-    }));
-    $('#carta-note').textContent = cat.unpriced ? n.unpriced : n.priced;
+    $('#carta-img').src = `img/carta-${lang}.webp`;
+    $('#carta-src').srcset = `img/carta-${lang}-m.webp`;
+    $('#carta-img').alt = T().alt_menu;
   }
 
   function lisbonNow() {
@@ -153,7 +102,7 @@
     el('figure', { className: 'quote' }, el('blockquote', { textContent: `“${q}”` }), el('footer', {}, el('b', { textContent: who }), document.createTextNode(src)))));
 
   let cur = 0;
-  const light = $('#light'), show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; $('#light-img').src = `img/${PHOTOS[cur][0]}.webp`; };
+  const light = $('#light'), show = i => { light.classList.remove('is-menu'); cur = (i + PHOTOS.length) % PHOTOS.length; $('#light-img').src = `img/${PHOTOS[cur][0]}.webp`; };
   $('#grid').replaceChildren(...PHOTOS.map(([name, size], i) => {
     const b = el('button', { type: 'button', className: size }, el('img', { src: `img/${name}-s.webp`, loading: 'lazy', alt: '' }));
     b.querySelector('img').dataset.alt = 'alt_photo';
@@ -164,10 +113,11 @@
   light.querySelector('.l-prev').onclick = () => show(cur - 1);
   light.querySelector('.l-next').onclick = () => show(cur + 1);
   light.onclick = e => { if (e.target === light) light.close(); };
-  light.onkeydown = e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); };
+  light.onkeydown = e => { if (light.classList.contains('is-menu')) return; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); };
+  $('#carta').onclick = () => { $('#light-img').src = `img/carta-${lang}${matchMedia('(max-width:860px)').matches ? '-m' : ''}.webp`; light.classList.add('is-menu'); light.showModal(); light.scrollTop = 0; };
   let x0 = null;
   light.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  light.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
+  light.addEventListener('touchend', e => { if (x0 === null || light.classList.contains('is-menu')) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
 
   const nav = $('#nav'), burger = $('#burger');
   const toggle = v => { nav.classList.toggle('open', v); burger.setAttribute('aria-expanded', v); };

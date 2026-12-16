@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
@@ -125,24 +125,14 @@
       <h2 data-i="menu_title"></h2>
       <p data-i="menu_sub"></p>
     </header>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="carta" id="carta">
-      <figure class="carta-photo"><img id="carta-img" src="img/muxama.webp" alt="" loading="lazy"></figure>
-      <div class="paper">
-        <img class="paper-logo" src="img/logo-tinta.png" alt="" loading="lazy">
-        <h3 id="carta-title"></h3>
-        <ul id="dishes"></ul>
-        <p class="note" id="carta-note"></p>
-      </div>
-    </div>
-    <div class="tasting reveal">
-      <div class="tasting-sun"><b>35€</b><span data-i="per_person"></span></div>
-      <div>
-        <h3 data-i="tasting_title"></h3>
-        <p data-i="tasting_p"></p>
-      </div>
-      <a class="btn btn-paper" data-book data-i="book"></a>
-    </div>
+    <button type="button" class="carta-sheet reveal" id="carta">
+      <picture>
+        <source media="(max-width:860px)" id="carta-src" srcset="img/carta-pt-m.webp">
+        <img id="carta-img" src="img/carta-pt.webp" alt="" loading="lazy">
+      </picture>
+      <span data-i="menu_zoom"></span>
+    </button>
+    <div class="actions menu-actions"><a class="btn btn-red" data-book data-i="book"></a></div>
   </div>
 </section>
 

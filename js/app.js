@@ -9,7 +9,7 @@
 
   const UI = {
     pt: {
-      skip: 'Saltar para o conteúdo', nav_story: 'História', nav_menu: 'Carta', nav_gallery: 'Galeria', nav_reviews: 'Opiniões', nav_visit: 'Visitar',
+      skip: 'Saltar para o conteúdo', nav_story: 'História', nav_menu: 'Carta', nav_gallery: 'Galeria', nav_reviews: 'Opiniões', nav_videos: 'Vídeos', videos_kicker: 'Do Instagram da casa', videos_title: 'Da cozinha para o ecrã', videos_bio: 'Cozinha portuguesa, inspiração japonesa', sound_on: 'Som ligado', sound_off: 'Sem som', nav_visit: 'Visitar',
       book: 'Reservar mesa', book_fork: 'Reservar no TheFork', see_menu: 'Ver a carta', call: 'Ligar', call_num: 'Ligar 21 093 9360',
       directions: 'Como chegar', directions_short: 'Chegar', menu_zoom: 'Toque para ampliar', alt_menu: 'Carta de A Taberna do Mar: petiscos, cru e curado, feito ao lume, doces e menu de degustação a 35 €', swipe: 'deslize para ver mais →',
       hours: 'Horário', hours_short: 'Terça a sábado, 19h00–23h00. Domingo e segunda, fechado.', closed: 'Fechado',
@@ -23,7 +23,7 @@
       alt_hero: 'Peixe a ser queimado ao maçarico', alt_door: 'Fachada de A Taberna do Mar na Calçada da Graça', alt_kitchen: 'Os dois sócios na cozinha', alt_filipe: 'O chef ao balcão da taberna', alt_nigiri: 'Fila de niguiris de sardinha assada', alt_team: 'Equipa de sala à porta da taberna', alt_front: 'Fachada e esplanada de A Taberna do Mar', alt_photo: 'Fotografia de A Taberna do Mar'
     },
     en: {
-      skip: 'Skip to content', nav_story: 'Story', nav_menu: 'Menu', nav_gallery: 'Gallery', nav_reviews: 'Reviews', nav_visit: 'Visit',
+      skip: 'Skip to content', nav_story: 'Story', nav_menu: 'Menu', nav_gallery: 'Gallery', nav_reviews: 'Reviews', nav_videos: 'Videos', videos_kicker: 'From their Instagram', videos_title: 'From the kitchen to your screen', videos_bio: 'Portuguese cooking, Japanese inspiration', sound_on: 'Sound on', sound_off: 'Muted', nav_visit: 'Visit',
       book: 'Book a table', book_fork: 'Book on TheFork', see_menu: 'See the menu', call: 'Call', call_num: 'Call +351 21 093 9360',
       directions: 'Get directions', directions_short: 'Directions', menu_zoom: 'Tap to enlarge', alt_menu: 'A Taberna do Mar menu: small plates, raw and cured, from the fire, desserts and a €35 tasting menu', swipe: 'swipe for more →',
       hours: 'Opening hours', hours_short: 'Tuesday to Saturday, 7–11 pm. Closed Sunday and Monday.', closed: 'Closed',
@@ -40,6 +40,12 @@
 
   // A carta é uma imagem: editar herramientas/menu-datos.js e correr node herramientas/carta.mjs
   const PHOTOS = [['sala', 'tall'], ['gunkan', ''], ['bulhao', ''], ['barra', 'tall'], ['torricado', ''], ['ostras', ''], ['fachada', 'wide'], ['prato', ''], ['peixe', ''], ['vinhos', 'tall'], ['salada', ''], ['chupitos', ''], ['porta', 'tall'], ['doce', ''], ['cabeca', '']];
+
+  // Reels do Instagram da casa, guardados em video/ para verem-se sem sair do site.
+  const REELS = [
+    ['sardinha', 'Sardinha', 'Sardine'], ['gunkan', 'Gunkan de berbigão', 'Cockle gunkan'], ['carabineiro', 'Carabineiro', 'Scarlet prawn'],
+    ['muxama', 'A nossa muxama', 'Our muxama'], ['fumado', 'Ao fumo', 'In the smoke'], ['torricado', 'Torricado', 'Torricado']
+  ];
 
   // Citações literais, no idioma em que foram publicadas.
   const QUOTES = [
@@ -90,7 +96,7 @@
     $$('[data-i]').forEach(n => { if (t[n.dataset.i] != null) n.textContent = t[n.dataset.i]; });
     $$('[data-alt]').forEach(n => { n.alt = t[n.dataset.alt]; });
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-    renderMenu(); renderHours();
+    renderMenu(); renderHours(); renderReels();
   }
 
   document.documentElement.classList.add('js');
@@ -119,8 +125,42 @@
   light.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   light.addEventListener('touchend', e => { if (x0 === null || light.classList.contains('is-menu')) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
 
+  const player = $('#player'), feed = $('#feed'), sound = $('#sound');
+  let muted = false;
+  const paintSound = () => { sound.textContent = T()[muted ? 'sound_off' : 'sound_on']; };
+  const play = v => { v.muted = muted; v.play().catch(() => { if (!v.muted) { muted = v.muted = true; paintSound(); v.play().catch(() => {}); } }); };
+  const slides = REELS.map(([id]) => {
+    const v = el('video', { src: `video/${id}.mp4`, poster: `video/${id}.webp`, loop: true, playsInline: true, preload: 'none' });
+    v.onclick = () => { if (v.paused) play(v); else v.pause(); };
+    return el('div', { className: 'slide' }, el('div', { className: 'slide-box' }, v, el('p', {}, el('b', { textContent: 'atabernadomar' }), el('span'))));
+  });
+  feed.replaceChildren(...slides);
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector('video');
+    if (player.open && e.isIntersecting) play(v); else { v.pause(); }
+  }), { root: feed, threshold: .6 });
+  function renderReels() {
+    const n = lang === 'pt' ? 1 : 2;
+    $('#reels').replaceChildren(...REELS.map((r, i) => {
+      const b = el('button', { type: 'button' }, el('img', { src: `video/${r[0]}.webp`, alt: '', loading: 'lazy' }), el('span', { textContent: r[n] }));
+      b.onclick = () => {
+        player.showModal();
+        document.documentElement.classList.add('locked');
+        feed.scrollTop = i * feed.clientHeight;
+        play(slides[i].querySelector('video'));
+        slides.forEach(s => { vio.unobserve(s); vio.observe(s); });
+      };
+      return b;
+    }));
+    slides.forEach((s, i) => { s.querySelector('span').textContent = REELS[i][n]; });
+    paintSound();
+  }
+  player.addEventListener('close', () => { document.documentElement.classList.remove('locked'); slides.forEach(s => s.querySelector('video').pause()); });
+  player.querySelector('.p-close').onclick = () => player.close();
+  sound.onclick = () => { muted = !muted; slides.forEach(s => { s.querySelector('video').muted = muted; }); paintSound(); };
+
   const nav = $('#nav'), burger = $('#burger');
-  const toggle = v => { nav.classList.toggle('open', v); burger.setAttribute('aria-expanded', v); };
+  const toggle = v => { nav.classList.toggle('open', v); document.documentElement.classList.toggle('locked', v); burger.setAttribute('aria-expanded', v); };
   burger.onclick = () => toggle(!nav.classList.contains('open'));
   nav.onclick = e => { if (e.target.closest('a')) toggle(false); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });

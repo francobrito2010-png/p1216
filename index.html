@@ -9,7 +9,7 @@
 <!-- DEMO: retirar o noindex ao publicar a sério -->
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="theme-color" content="#14213d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="A Taberna do Mar · Graça, Lisboa">
@@ -40,8 +40,13 @@
     <a href="#historia" data-i="nav_story"></a>
     <a href="#menu" data-i="nav_menu"></a>
     <a href="#galeria" data-i="nav_gallery"></a>
+    <a href="#videos" data-i="nav_videos"></a>
     <a href="#opinioes" data-i="nav_reviews"></a>
     <a href="#visitar" data-i="nav_visit"></a>
+    <div class="nav-info">
+      <p>Calçada da Graça 20 A e B, Lisboa</p>
+      <p data-i="hours_short"></p>
+    </div>
   </nav>
   <a class="bar-menu" href="#menu" data-i="nav_menu"></a>
   <div class="lang" role="group" aria-label="Idioma / Language">
@@ -141,6 +146,27 @@
   </div>
 </section>
 
+<section class="videos" id="videos">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker" data-i="videos_kicker"></p>
+      <h2 data-i="videos_title"></h2>
+    </header>
+    <div class="ig reveal">
+      <div class="ig-head">
+        <span class="ig-avatar"><img src="img/logo-tinta.png" alt="" loading="lazy"></span>
+        <div>
+          <b>atabernadomar</b>
+          <span>A Taberna do Mar #theSeaTavern</span>
+          <small data-i="videos_bio"></small>
+        </div>
+      </div>
+      <div class="ig-tab" aria-hidden="true"><span>Reels</span></div>
+      <div class="ig-grid" id="reels"></div>
+    </div>
+  </div>
+</section>
+
 <section class="reviews waves-dark" id="opinioes">
   <div class="wrap">
     <header class="head reveal">
@@ -215,6 +241,12 @@
 </nav>
 
 <div class="seal">✦ Demo · Franco Brito</div>
+
+<dialog class="player" id="player">
+  <div class="feed" id="feed"></div>
+  <button type="button" class="p-close" aria-label="Fechar / Close">×</button>
+  <button type="button" class="p-sound" id="sound"></button>
+</dialog>
 
 <dialog class="light" id="light">
   <button type="button" class="l-close" aria-label="Fechar / Close">×</button>
